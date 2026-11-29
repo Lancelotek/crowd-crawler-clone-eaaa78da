@@ -58,6 +58,13 @@
     --sidebar-accent-foreground: 240 14% 5%;
     --sidebar-border: 240 14% 87%;
     --sidebar-ring: 253 100% 62%;
+    --j23-purple: 253 100% 62%;
+    --j23-dark: 240 29% 5%;
+    --j23-bg: 240 20% 97%;
+    --j23-section: 240 20% 94%;
+    --j23-text: 240 15% 5%;
+    --j23-muted: 240 4% 45%;
+    --j23-green: 160 84% 39%;
   }
 }
 
