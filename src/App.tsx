@@ -48,6 +48,8 @@ const LaunchBoomAlternative = lazy(() => import("./pages/LaunchBoomAlternative")
 const Agency2Alternative = lazy(() => import("./pages/Agency2Alternative"));
 const JellopAlternative = lazy(() => import("./pages/JellopAlternative"));
 const PrelaunchPlaybook = lazy(() => import("./pages/PrelaunchPlaybook"));
+const GuidePage = lazy(() => import("./pages/Guide"));
+const GuidesIndex = lazy(() => import("./pages/Guide").then((m) => ({ default: m.GuidesIndex })));
 const PlaybookThankYou = lazy(() => import("./pages/PlaybookThankYou"));
 const TikTokShopAgency = lazy(() => import("./pages/TikTokShopAgency"));
 const TikTokShopAgencyPL = lazy(() => import("./pages/TikTokShopAgencyPL"));
@@ -165,6 +167,8 @@ const LangRoutes = () => {
         <Route path="agency-2-0-alternative" element={<Agency2Alternative />} />
         <Route path="jellop-alternative" element={<JellopAlternative />} />
         <Route path="prelaunch-marketing-playbook" element={<PrelaunchPlaybook />} />
+        <Route path="guides" element={<GuidesIndex />} />
+        <Route path="guides/:slug" element={<GuidePage />} />
         <Route path="playbook-thank-you" element={<PlaybookThankYou />} />
         <Route path="tiktok-shop-agency" element={<TikTokShopAgencyByLang />} />
         <Route path="live" element={<Live />} />

@@ -38,6 +38,8 @@ const enStaticPages: Page[] = [
   { loc: "/en/jellop-alternative", changefreq: "monthly", priority: "0.8" },
   { loc: "/en/agency-2-0-alternative", changefreq: "monthly", priority: "0.8" },
   { loc: "/en/prelaunch-marketing-playbook", changefreq: "monthly", priority: "0.8" },
+  { loc: "/en/guides", changefreq: "weekly", priority: "0.7" },
+  { loc: "/en/guides/validate-demand-with-pre-payments", changefreq: "monthly", priority: "0.8" },
   { loc: "/en/privacy-policy", changefreq: "yearly", priority: "0.3" },
   { loc: "/en/terms-of-service", changefreq: "yearly", priority: "0.3" },
   { loc: "/en/impressum", changefreq: "yearly", priority: "0.3" },
