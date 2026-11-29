@@ -76,6 +76,7 @@ const FooterSection = () => {
           <div>
             <h2 className="font-display text-sm font-bold mb-4 tracking-wide">{t("footer", "services")}</h2>
             <ul className="space-y-2.5">
+              <li><a href="/en/product-launch-agency" className="text-sm text-muted-foreground hover:text-primary transition-colors">{lang === "pl" ? "Launch produktu (EN)" : "Product launch agency"}</a></li>
               <li><a href={lang === "pl" ? `${langPrefix}/agencja-prelaunch-ecommerce` : `${langPrefix}/ecommerce-prelaunch-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("footer", "ecommerce")}</a></li>
               <li><a href={lang === "pl" ? `${langPrefix}/agencja-prelaunch-saas` : `${langPrefix}/saas-prelaunch-marketing-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("footer", "saas")}</a></li>
               <li><a href={`${langPrefix}/tiktok-shop-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">{lang === "pl" ? "Agencja TikTok Shop" : "TikTok Shop agency"}</a></li>
@@ -84,8 +85,7 @@ const FooterSection = () => {
                   <li><a href={`${langPrefix}/kickstarter-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Kickstarter agency</a></li>
                   <li><a href={`${langPrefix}/kickstarter-marketing-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Kickstarter marketing</a></li>
                   <li><a href={`${langPrefix}/crowdfunding-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Crowdfunding agency</a></li>
-                  <li><a href={`${langPrefix}/product-launch-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Product launch agency</a></li>
-                  <li><a href={`${langPrefix}/gamefound`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Gamefound agency</a></li>
+                      <li><a href={`${langPrefix}/gamefound`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Gamefound agency</a></li>
                 </>
               )}
               <li>
