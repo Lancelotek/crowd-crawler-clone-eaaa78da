@@ -14,8 +14,9 @@ const About = () => {
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Marek Ciesla",
-    alternateName: "Marek Cieśla",
+    "@id": "https://jay23.com/#marek-ciesla",
+    name: "Marek Cieśla",
+    alternateName: "Marek Ciesla",
     jobTitle: "Founder & CEO",
     image: "https://jay23.com/assets/jay23-logo-C_2EM8Im.webp",
     url: `https://jay23.com${langPrefix}/about`,
@@ -31,6 +32,7 @@ const About = () => {
     sameAs: [
       "https://www.linkedin.com/in/marekciesla/",
       "https://twitter.com/jay23com",
+      "https://medium.com/@marekciesla",
     ],
     description: lang === "pl"
       ? "Strateg marketingowy specjalizujący się w budowaniu Minimum Viable Audience. Twórca MVA Framework. Doświadczenie w 50+ współpracach ze startupami i ponad $1M pozyskanych w crowdfundingu."
