@@ -4,7 +4,10 @@
  */
 const SEO_TITLE_OVERRIDES: Record<string, string> = {
   "go-to-market-strategy-template-saas": "Go-to-Market Strategy Template for SaaS Founders (2026)",
-  "product-launch-strategy-90-day-framework": "Product Launch Strategy: The 90-Day Framework",
+  // GSC: "product launch framework", "launch framework", "launcher product framework" at pos 10-18.
+  "product-launch-strategy-90-day-framework": "Product Launch Framework: The 90-Day Strategy (2026)",
+  // GSC: "launch framework for hardware startups" at pos 18.
+  "hardware-startup-marketing-strategy-pre-launch": "Hardware Startup Launch Framework: Pre-Launch Marketing",
 };
 
 export function buildSeoTitle(title: string, slug?: string): string {
