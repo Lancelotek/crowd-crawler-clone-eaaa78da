@@ -16,7 +16,7 @@ const HeroSection = () => {
           <h1 className="font-display font-extrabold uppercase text-white leading-[1.02] tracking-[-1.8px] text-[clamp(38px,5.4vw,66px)] mb-7">
             <span dangerouslySetInnerHTML={{ __html: t("hero", "h1_line1").replace(/SaaS &amp; eCommerce|SaaS & eCommerce/g, '<span class="text-primary">$&</span>') }} />
             <br />
-            {t("hero", "h1_line2")}
+            <span className="text-primary">{t("hero", "h1_line2")}</span>
           </h1>
           <p className="text-[18px] leading-[1.6] text-[#ededf3] max-w-[520px] mb-9">
             {t("hero", "hook")} <strong className="font-semibold text-white">{t("hero", "hookBold")}</strong>
