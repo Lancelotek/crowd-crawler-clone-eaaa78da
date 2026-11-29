@@ -17,7 +17,23 @@ export default {
       display: ['Rajdhani', 'Inter', 'sans-serif'],
     },
     extend: {
+      fontFamily: {
+        "j23-heading": ["Rajdhani", "system-ui", "sans-serif"],
+        "j23-body": ["Inter", "system-ui", "sans-serif"],
+      },
+      letterSpacing: {
+        "j23-heading": "-1.8px",
+      },
       colors: {
+        j23: {
+          purple: "hsl(var(--j23-purple))",
+          dark: "hsl(var(--j23-dark))",
+          bg: "hsl(var(--j23-bg))",
+          section: "hsl(var(--j23-section))",
+          text: "hsl(var(--j23-text))",
+          muted: "hsl(var(--j23-muted))",
+          green: "hsl(var(--j23-green))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -66,6 +82,8 @@ export default {
         },
       },
       borderRadius: {
+        "j23-card": "12px",
+        "j23-pill": "28px",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 4px)",
         sm: "calc(var(--radius) - 8px)",
