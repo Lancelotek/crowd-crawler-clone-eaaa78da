@@ -76,6 +76,7 @@ const xmlEsc = (v: string) =>
 const sectionOf = (route: PrerenderRoute): string => {
   const p = route.path;
   if (/-alternative$/.test(p)) return "Comparisons";
+  if (/\/guides(\/|$)/.test(p)) return "Guides";
   if (/\/blog\//.test(p)) return route.lang === "pl" ? "Blog PL" : "Blog EN";
   if (/(privacy-policy|terms-of-service|impressum)$/.test(p)) return "Legal";
   if (/(about|faq|process|packages|book|quiz|blog)$/.test(p) || /^\/(en|pl)$/.test(p))
@@ -83,7 +84,7 @@ const sectionOf = (route: PrerenderRoute): string => {
   return "Services";
 };
 
-const SECTION_ORDER = ["Services", "Comparisons", "Company", "Blog EN", "Blog PL", "Legal"];
+const SECTION_ORDER = ["Services", "Guides", "Comparisons", "Company", "Blog EN", "Blog PL", "Legal"];
 
 const indexableRoutes = (routes: PrerenderRoute[]) =>
   routes.filter((r) => !r.robots && !r.noIndex && !r.path.startsWith("/404") && r.path !== "/" &&

@@ -16,6 +16,7 @@ import { LANDING_FAQS } from "./landingFaqs";
 import { playbookCopy } from "../content/mvaPlaybook";
 import { faq as wirtualnaFaq } from "../content/wirtualnaRecepcjaPLCopy";
 import { LEGACY_SLUGS } from "./legacySlugs";
+import { GUIDES, GUIDES_INDEX } from "../content/guides";
 
 export const BASE_URL = "https://jay23.com";
 export const DEFAULT_OG = `${BASE_URL}/og-default.jpg`;
@@ -493,6 +494,29 @@ export const ROUTE_META: RouteMeta[] = [
     publishedAt: "2026-06-24",
     author: "Marek Cieśla",
   },
+
+  // ─── Guides (content in src/content/guides) ───────────────
+  {
+    path: "/en/guides",
+    lang: "en",
+    title: GUIDES_INDEX.en.title,
+    description: GUIDES_INDEX.en.description,
+    ogImage: DEFAULT_OG,
+    breadcrumbName: "Guides",
+  },
+  ...GUIDES.map((g): RouteMeta => ({
+    path: `/${g.lang}${g.slug}`,
+    lang: g.lang,
+    type: "article",
+    title: g.title,
+    description: g.description,
+    ogImage: DEFAULT_OG,
+    ogImageAlt: g.title,
+    breadcrumbName: g.breadcrumbName,
+    publishedAt: g.publishedAt,
+    author: g.author,
+    faqs: g.faqs,
+  })),
 
   // ─── Legal ────────────────────────────────────────────────
   {

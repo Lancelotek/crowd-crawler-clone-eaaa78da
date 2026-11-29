@@ -12,6 +12,7 @@ import { PAGE_COPY as privacy } from "../content/privacyPolicyCopy";
 import { PAGE_COPY as terms } from "../content/termsOfServiceCopy";
 import { PAGE_COPY as impressum } from "../content/impressumCopy";
 import * as recepcja from "../content/wirtualnaRecepcjaPLCopy";
+import { GUIDES, GUIDES_INDEX, getGuide } from "../content/guides";
 
 type Lang = "en" | "pl";
 type Copy = { text: string[]; blocks: Record<Lang, { tag: string; parts: { text?: number; literal?: string }[] }[]> };
@@ -35,7 +36,24 @@ const dataBody = (value: unknown, key = ""): string => {
   return "";
 };
 
+const guideBody = (slug: string, lang: Lang): string | undefined => {
+  if (slug === "/guides" && lang === "en") {
+    const c = GUIDES_INDEX.en;
+    return `<h1>${escape(c.h1Lead + c.h1Accent)}</h1>${paragraph(c.intro)}<ul>${GUIDES.filter(g => g.lang === "en").map(g => `<li><a href="/en${g.slug}">${escape(g.title)}</a> - ${escape(g.description)}</li>`).join("")}</ul>`;
+  }
+  const g = getGuide(lang, slug);
+  if (!g) return undefined;
+  const list = (items?: string[]) => items?.length ? `<ul>${items.map(i => `<li>${escape(i)}</li>`).join("")}</ul>` : "";
+  return `<h1>${escape(g.h1Lead + g.h1Accent)}</h1>${paragraph(g.answer)}`
+    + g.sections.map(s => `<h2>${escape(s.h2)}</h2>${(s.paras ?? []).map(paragraph).join("")}${list(s.bullets)}${(s.after ?? []).map(paragraph).join("")}`).join("")
+    + `<h2>FAQ</h2>${g.faqs.map(f => `<h3>${escape(f.q)}</h3>${paragraph(f.a)}`).join("")}`
+    + `<h2>Related</h2><ul>${g.related.map(r => `<li><a href="${r.href}">${escape(r.label)}</a></li>`).join("")}</ul>`
+    + `<h2>${escape(g.cta.title)}</h2>${paragraph(g.cta.body)}<p><a href="/${g.lang}/book?source=${g.cta.source}">${escape(g.cta.button)}</a></p>`;
+};
+
 export const sharedPageBody = (slug: string, lang: Lang): string | undefined => {
+  const guidePage = guideBody(slug, lang);
+  if (guidePage) return guidePage;
   let body: string | undefined;
   switch (slug) {
     case "/ecommerce-prelaunch-agency": body = prose(ecommerce.PAGE_COPY, "en") + dataBody({ reasons: ecommerce.reasons, phases: ecommerce.phases, deliverables: ecommerce.deliverables, comparison: ecommerce.comparison, faqs: ecommerce.faqs }); break;
