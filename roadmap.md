@@ -1,4 +1,8 @@
 # MVA Playbook
+## Private saved contacts
+- [ ] Assign access exclusively to Marek's verified website account; blocked by missing account email and no existing website users.
+- [x] Remove public saved-contact permissions and verify direct access is denied.
+
 ## Follow-up copy
 - [x] Clarify client versus own-project funding in EN/PL and static bodies.
 - [x] Align homepage and Full MVA package billing with 90 build days + 30 support days, EN USD and PL PLN.

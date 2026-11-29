@@ -1,4 +1,5 @@
 # Architecture rules
+- Saved-contact access must fail closed until a verified owner account is assigned; enforce permissions in the database, never trust a frontend authentication flag.
 - Keep per-route metadata in `src/seo/routeMeta.ts`; runtime and prerendering consume it to avoid SEO drift.
 - Generate root and 404 entry documents separately from the shared prerender renderer; the host uses index.html for root and SPA fallback navigations.
 - Keep legacy service, offer, guide and legal prose in pure content modules consumed by both the page and static body renderer; never add crawler-only padding to satisfy length checks.

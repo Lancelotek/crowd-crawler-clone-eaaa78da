@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795985560091,
+      "tag": "0000_lock_saved_leads_until_owner_setup",
+      "breakpoints": true
+    }
+  ]
+}
