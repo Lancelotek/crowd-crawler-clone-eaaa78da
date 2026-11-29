@@ -174,7 +174,8 @@ export function buildBlogJsonLd(opts: {
     inLanguage,
     author: {
       "@type": "Person",
-      name: post.author || "Marek Cieśla",
+      "@id": "https://jay23.com/#marek-ciesla",
+      name: "Marek Cieśla",
       url: "https://www.linkedin.com/in/marekciesla/",
       sameAs: ["https://www.linkedin.com/in/marekciesla/", "https://medium.com/@marekciesla"],
     },

@@ -55,6 +55,25 @@ export type PrerenderRoute = {
   body: string;
 };
 
+/** One person entity for the founder, referenced by @id from articles and the About page. */
+export const FOUNDER_ID = `${BASE_URL}/#marek-ciesla`;
+const FOUNDER_PERSON = {
+  "@type": "Person",
+  "@id": FOUNDER_ID,
+  name: "Marek Cieśla",
+  alternateName: "Marek Ciesla",
+  url: `${BASE_URL}/en/about`,
+  sameAs: ["https://www.linkedin.com/in/marekciesla/", "https://medium.com/@marekciesla"],
+};
+
+/** Blog rows say "Marek Cieśla", "Marek Ciesla" or the brand name; all are the founder. */
+const authorEntity = (author?: string): Record<string, unknown> => {
+  if (!author || /^jay-?23$/i.test(author.trim()) || /^marek ci[eę]?[sś]la$/i.test(author.trim())) {
+    return FOUNDER_PERSON;
+  }
+  return { "@type": "Person", name: author };
+};
+
 const humanize = (segment: string) =>
   decodeURIComponent(segment)
     .replace(/[-_]+/g, " ")
@@ -105,8 +124,22 @@ export const buildRouteSchema = (meta: RouteMeta): Record<string, unknown>[] => 
       url,
       datePublished: meta.publishedAt,
       dateModified: meta.publishedAt,
-      author: { "@type": "Person", name: meta.author ?? "Marek Cieśla" },
-      publisher: { "@type": "Organization", name: "JAY-23", url: BASE_URL },
+      author: authorEntity(meta.author),
+      publisher: { "@type": "Organization", "@id": `${BASE_URL}/#organization`, name: "JAY-23", url: BASE_URL },
+    });
+  }
+
+  if (/^\/(en|pl)\/about$/.test(meta.path)) {
+    schema.push({
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      url,
+      inLanguage: meta.lang,
+      mainEntity: {
+        ...FOUNDER_PERSON,
+        jobTitle: "Founder & CEO",
+        worksFor: { "@id": `${BASE_URL}/#organization` },
+      },
     });
   }
 
