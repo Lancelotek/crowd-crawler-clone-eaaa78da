@@ -15,6 +15,7 @@ import { liveEn, livePl } from "../content/liveCopy";
 import { LANDING_FAQS } from "./landingFaqs";
 import { playbookCopy } from "../content/mvaPlaybook";
 import { faq as wirtualnaFaq } from "../content/wirtualnaRecepcjaPLCopy";
+import { LEGACY_SLUGS } from "./legacySlugs";
 
 export const BASE_URL = "https://jay23.com";
 export const DEFAULT_OG = `${BASE_URL}/og-default.jpg`;
@@ -670,6 +671,25 @@ for (const [slug, target] of Object.entries(RETIRED)) {
       canonical: `${BASE_URL}/${lang}${target}`,
       robots: "noindex,follow",
       breadcrumbName: base.breadcrumbName,
+    });
+  }
+}
+
+/**
+ * Legacy posts from the pre-agency archive (see legacySlugs.ts). The host serves
+ * the homepage shell for any path without a prerendered file, so crawlers saw
+ * the homepage under these URLs. Give each one its own static head instead:
+ * noindex,follow with the blog index as canonical, so they drop out of the index.
+ */
+const blogIndexEn = byPathDraft.get("/en/blog");
+if (blogIndexEn) {
+  for (const slug of LEGACY_SLUGS) {
+    ROUTE_META.push({
+      ...blogIndexEn,
+      path: `/en/blog/${slug}`,
+      alias: true,
+      canonical: `${BASE_URL}/en/blog`,
+      robots: "noindex,follow",
     });
   }
 }
