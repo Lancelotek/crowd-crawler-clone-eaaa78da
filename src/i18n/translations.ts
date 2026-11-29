@@ -18,12 +18,12 @@ export const translations = {
 
   // ─── Hero ────────────────────────────────────────────────
   hero: {
-    eyebrow: { en: "JAY-23 · MVA Framework", pl: "AGENCJA KICKSTARTER POLSKA · MVA FRAMEWORK" },
+    eyebrow: { en: "JAY-23 · Pre-launch demand validation", pl: "JAY-23 · WALIDACJA POPYTU PRZED PRODUKCJĄ" },
 
-    h1_line1: { en: "Pre-Launch Marketing for SaaS & eCommerce ", pl: "Agencja Pre-Launch Marketingu" },
-    h1_line2: { en: "Founders.", pl: "Zero zimnych startów." },
+    h1_line1: { en: "Prove people will pay ", pl: "Sprawdź, czy ludzie zapłacą, " },
+    h1_line2: { en: "before you build it.", pl: "zanim to zbudujesz." },
     h1_line3: { en: "", pl: "" },
-    hook: { en: "We build your audience before you launch: an email list, a VIP group and people who already paid $1 for early access. Then the ads go to people who look like them.", pl: "Budujemy Ci publiczność przed kampanią na Kickstarterze: listę mailową, grupę VIP i ludzi, którzy już zapłacili $1 za wcześniejszy dostęp. Reklamy trafiają potem do osób podobnych do nich." },
+    hook: { en: "You've got a vibe-coded prototype or a hardware sample. Before you fund full development or a production run, we get real customers to pay for it with deposits or pre-orders. You decide on production with numbers in hand.", pl: "Masz prototyp z vibe codingu albo próbkę sprzętu. Zanim wydasz pieniądze na pełny development albo serię produkcyjną, zbieramy od prawdziwych klientów przedpłaty i zamówienia. Decyzję o produkcji podejmujesz na liczbach." },
     hookBold: { en: "46 client campaigns, $1.2M+ raised.", pl: "46 kampanii klientów, $1,2M+ zebrane." },
     hookEnd: { en: "", pl: "" },
     ctaPrimary: { en: "Book a call with Marek →", pl: "Umów rozmowę z Markiem →" },

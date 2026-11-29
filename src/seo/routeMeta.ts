@@ -107,18 +107,18 @@ export const ROUTE_META: RouteMeta[] = [
     path: "/en",
     lang: "en",
     homepage: true,
-    title: "Kickstarter, TikTok Shop & SaaS Launch Agency | JAY-23",
+    title: "Pre-Launch Agency: Prove Demand Before Production | JAY-23",
     description:
-      "90-day MVA Framework for Kickstarter, TikTok Shop and SaaS launches: Meta Ads, email funnels and community. $1.2M+ raised across 46 client campaigns.",
+      "For companies testing a new product or service: we collect real pre-payments before you move from prototype to full production. 90-day MVA Framework.",
     alternates: pair("/en", "/pl"),
   },
   {
     path: "/pl",
     lang: "pl",
     homepage: true,
-    title: "Agencja launchy Kickstarter, TikTok Shop, SaaS | JAY-23",
+    title: "Agencja prelaunch: sprawdź popyt przed produkcją | JAY-23",
     description:
-      "90-dniowy MVA Framework dla launchy Kickstarter, TikTok Shop i SaaS: Meta Ads, lejki email i aktywacja społeczności. $1,2M+ zebrane przez kampanie klientów.",
+      "Dla firm, które testują nowy produkt lub usługę: zbieramy przedpłaty od klientów, zanim przejdziesz z prototypu do pełnej produkcji. 90-dniowy MVA Framework.",
     alternates: pair("/en", "/pl"),
   },
 
