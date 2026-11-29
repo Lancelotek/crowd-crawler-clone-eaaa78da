@@ -15,6 +15,7 @@ import {
 import { toast } from "@/hooks/use-toast";
 import jay23Logo from "@/assets/jay23-logo.png";
 import SEOHead from "@/components/SEOHead";
+import LeadsAccess from "@/components/leads/LeadsAccess";
 
 
 
@@ -197,7 +198,10 @@ function Detail({ label, value, isLink, confidence }: { label: string; value: st
 
 // ─── Main component ─────────────────────────────────
 export default function Leads() {
-  const authed = true;
+  return <LeadsAccess><LeadsDashboard /></LeadsAccess>;
+}
+
+function LeadsDashboard() {
 
   // Research state
   const [queries, setQueries] = useState(DEFAULT_QUERIES.join("\n"));
@@ -231,14 +235,13 @@ export default function Leads() {
 
   // Load saved leads from DB on auth
   useEffect(() => {
-    if (!authed) return;
     (async () => {
       const { data } = await supabase.from("saved_leads").select("*").order("created_at", { ascending: false });
       if (data && data.length > 0) {
         setLeads(data.map((r: any) => ({ ...r, enriched: r.enriched ?? false })));
       }
     })();
-  }, [authed]);
+  }, []);
 
   // Save leads to DB whenever they change
   const saveLeadsToDB = useCallback(async (leadsToSave: Lead[]) => {
@@ -416,6 +419,7 @@ export default function Leads() {
           </a>
         </div>
         <div className="flex items-center gap-3">
+          <Button variant="outline" size="sm" onClick={() => void supabase.auth.signOut()}>Wyloguj się</Button>
           {leads.length > 0 && (
             <>
               <Button variant="outline" size="sm" onClick={runEnrichment} disabled={enriching || unenrichedCount === 0}

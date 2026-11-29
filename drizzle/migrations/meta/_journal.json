@@ -8,6 +8,20 @@
       "when": 1795985560091,
       "tag": "0000_lock_saved_leads_until_owner_setup",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795985752520,
+      "tag": "0001_verified_leads_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795985830523,
+      "tag": "0002_restrict_owner_role_grants",
+      "breakpoints": true
     }
   ]
 }

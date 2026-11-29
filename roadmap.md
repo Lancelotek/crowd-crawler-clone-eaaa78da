@@ -1,6 +1,7 @@
 # MVA Playbook
 ## Private saved contacts
-- [ ] Assign access exclusively to Marek's verified website account; blocked by missing account email and no existing website users.
+- [x] Configure owner assignment after email verification and add email-link login with server-checked dashboard access.
+- [ ] Verify the owner's signed-in contact flow; waiting for Marek to confirm his email using the login link.
 - [x] Remove public saved-contact permissions and verify direct access is denied.
 
 ## Follow-up copy
