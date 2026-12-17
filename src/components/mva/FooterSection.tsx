@@ -85,9 +85,9 @@ const FooterSection = () => {
                   <li><a href={`${langPrefix}/kickstarter-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Kickstarter agency</a></li>
                   <li><a href={`${langPrefix}/kickstarter-marketing-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Kickstarter marketing</a></li>
                   <li><a href={`${langPrefix}/crowdfunding-agency`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Crowdfunding agency</a></li>
-                      <li><a href={`${langPrefix}/gamefound`} className="text-sm text-muted-foreground hover:text-primary transition-colors">Gamefound agency</a></li>
                 </>
               )}
+              <li><a href={`${langPrefix}/gamefound`} className="text-sm text-muted-foreground hover:text-primary transition-colors">{lang === "pl" ? "Agencja Gamefound" : "Gamefound agency"}</a></li>
               <li>
                 <a
                   href={`${langPrefix}/live`}
