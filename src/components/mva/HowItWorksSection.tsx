@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { track } from "@/lib/tracking";
+import { GUIDES_INDEX } from "@/content/guides";
 
 const HowItWorksSection = () => {
-  const { t, langPrefix } = useLanguage();
+  const { t, lang, langPrefix } = useLanguage();
   const phases = [1, 2, 3].map((n) => ({
     label: t("howItWorks", `phase${n}Label`),
     title: t("howItWorks", `phase${n}Title`),
@@ -35,6 +36,15 @@ const HowItWorksSection = () => {
             </li>
           ))}
         </ol>
+
+        {lang === "en" && (
+          <p className="mt-10 text-[16px] text-foreground/80">
+            {GUIDES_INDEX.en.teaser.lead}{" "}
+            <Link to={GUIDES_INDEX.en.teaser.href} className="font-semibold text-primary underline underline-offset-4 decoration-primary/30 hover:decoration-primary">
+              {GUIDES_INDEX.en.teaser.label}
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );

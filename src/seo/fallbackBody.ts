@@ -22,6 +22,7 @@ import { FAQ_COPY } from "../content/faqCopy";
 import { PHASES, OUTCOMES } from "../content/processCopy";
 import { playbookCopy as playbook, PLAYBOOK_PRODUCTS, ADD_ON_IDS, checkoutPayLabel } from "../content/mvaPlaybook";
 import { sharedPageBody } from "./sharedPageBody";
+import { GUIDES_INDEX } from "../content/guides";
 
 const esc = (v: string) =>
   v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -109,6 +110,8 @@ const COMPARISONS: NavItem[] = [
 ];
 
 const GUIDES: NavItem[] = [
+  ["/en/guides", "All pre-launch guides", "Wszystkie przewodniki (EN)"],
+  ["/en/guides/validate-demand-with-pre-payments", "How to validate demand with pre-payments", "Walidacja popytu przedpłatami (EN)"],
   ["/en/prelaunch-marketing-playbook", "Pre-launch marketing playbook", "Playbook marketingu prelaunch"],
 ];
 
@@ -184,6 +187,13 @@ const landingFallback = (meta: RouteMeta) => {
   ]);
 };
 
+/** Same contextual guide link the homepage and EN articles show. EN only. */
+const guideTeaser = (lang: "en" | "pl") => {
+  if (lang !== "en") return "";
+  const { href, lead, label: text } = GUIDES_INDEX.en.teaser;
+  return `<p>${esc(lead)} <a href="${href}">${esc(text)}</a></p>`;
+};
+
 /* ─── Homepages ─────────────────────────────────────────────── */
 const homeFallback = (lang: "en" | "pl") =>
   wrap(lang, [
@@ -202,6 +212,7 @@ const homeFallback = (lang: "en" | "pl") =>
       `${t.howItWorks.phase2Label[lang]} · ${t.howItWorks.phase2Title[lang]} — ${t.howItWorks.phase2Desc[lang]}`,
       `${t.howItWorks.phase3Label[lang]} · ${t.howItWorks.phase3Title[lang]} — ${t.howItWorks.phase3Desc[lang]}`,
     ]),
+    guideTeaser(lang),
     h2(`${t.whatYouGet.title[lang]} ${t.whatYouGet.titleAccent[lang]}`),
     ul([
       `${t.whatYouGet.f1Title[lang]} — ${t.whatYouGet.f1Desc[lang]}`,
@@ -317,6 +328,7 @@ export const blogFallbackBody = (row: BlogFallbackRow, lang: "en" | "pl") => {
     h1(row.title),
     row.excerpt ? p(row.excerpt) : "",
     markdownToHtml(row.content ?? ""),
+    guideTeaser(lang),
     link(`/${lang}/blog`, label(lang, "All articles by JAY-23", "Wszystkie artykuły JAY-23")),
     bookCta(lang, "blog"),
   ]);
