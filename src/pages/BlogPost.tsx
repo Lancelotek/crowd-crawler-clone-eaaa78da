@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import MvaNavbar from "@/components/mva/MvaNavbar";
 import FooterSection from "@/components/mva/FooterSection";
+import { GUIDES_INDEX } from "@/content/guides";
 import SEOHead from "@/components/SEOHead";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { BLOG_EXTRAS, BlogFAQ, AuthorBio, buildBlogJsonLd } from "@/components/blog/BlogExtras";
@@ -286,6 +287,15 @@ const BlogPost = () => {
             />
 
             {extras?.faqs?.length ? <BlogFAQ faqs={extras.faqs} isPl={isPl} /> : null}
+
+            {!isPl && (
+              <p className="my-10 text-[16px] text-foreground/80">
+                {GUIDES_INDEX.en.teaser.lead}{" "}
+                <Link to={GUIDES_INDEX.en.teaser.href} className="font-semibold text-primary underline underline-offset-4">
+                  {GUIDES_INDEX.en.teaser.label}
+                </Link>
+              </p>
+            )}
 
             <AuthorBio isPl={isPl} langPrefix={langPrefix} />
           </motion.div>

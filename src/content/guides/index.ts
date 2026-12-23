@@ -19,5 +19,11 @@ export const GUIDES_INDEX = {
     h1Accent: "launching with proof",
     intro:
       "How we test demand for new products and services before our clients fund development or a production run.",
+    /** Contextual link to the demand-validation guide, shown on the homepage and under every EN article. */
+    teaser: {
+      href: "/en/guides/validate-demand-with-pre-payments",
+      lead: "Testing a new product?",
+      label: "How to validate demand with $4 pre-payments",
+    },
   },
 } as const;

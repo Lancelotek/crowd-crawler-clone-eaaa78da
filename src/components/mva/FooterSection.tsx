@@ -13,6 +13,8 @@ const FooterSection = () => {
             <div className="md:col-span-6 pb-6 mb-2 border-b border-border/60">
               <h2 className="font-display text-sm font-bold mb-3 tracking-wide">Guides</h2>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
+                <li><a href="/en/guides" className="text-sm text-muted-foreground hover:text-primary transition-colors">All pre-launch guides</a></li>
+                <li><a href="/en/guides/validate-demand-with-pre-payments" className="text-sm text-muted-foreground hover:text-primary transition-colors">How to validate demand with pre-payments</a></li>
                 <li><a href="/en/blog/kickstarter-pre-launch-page-12-elements" className="text-sm text-muted-foreground hover:text-primary transition-colors">Kickstarter pre-launch page: 12 elements</a></li>
                 <li><a href="/en/blog/how-to-launch-kickstarter-campaign-2025-complete-guide" className="text-sm text-muted-foreground hover:text-primary transition-colors">How to launch a Kickstarter campaign (2026)</a></li>
                 <li><a href="/en/blog/hardware-startup-marketing-strategy-pre-launch" className="text-sm text-muted-foreground hover:text-primary transition-colors">Hardware startup marketing: pre-launch strategy</a></li>

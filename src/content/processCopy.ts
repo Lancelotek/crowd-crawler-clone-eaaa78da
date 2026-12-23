@@ -10,7 +10,7 @@ export const PHASES = [
       { owner: "Agency" as const, title: "Persona mapping + quiz strategy", desc: "We define 1–3 buyer personas. Each gets a dedicated quiz path, a tailored PDF report as incentive, and a unique funnel track." },
       { owner: "Agency" as const, title: "Landing page on prelaunch.live", desc: "Quiz → email capture → Thank You page with WhatsApp VIP QR. Full Meta Pixel + GA4 setup. Visitor cookied for remarketing." },
       { owner: "Client" as const, title: "WhatsApp VIP Group + account access", desc: "Client creates the VIP group, generates QR code, and grants access to Meta, TikTok/Google, Stripe, and MailerLite." },
-      { owner: "Agency" as const, title: "7-mail sequence + Stripe $1 flow", desc: "Full MailerLite automation. Mail 1 delivers the report + Early Bird reservation link. Webhook moves paying leads into a dedicated segment." },
+      { owner: "Agency" as const, title: "7-mail sequence + Stripe $4 flow", desc: "Full MailerLite automation. Mail 1 delivers the report + Early Bird reservation link. Webhook moves paying leads into a dedicated segment." },
     ],
   },
   {
@@ -32,7 +32,7 @@ export const PHASES = [
     theme: "hsl(40 95% 55%)",
     themeRaw: "40 95% 55%",
     steps: [
-      { owner: "Agency" as const, title: "Lookalike campaigns from paying segment", desc: "Paying $1 subscribers → Meta Custom Audience → 1–3% Lookalike. Google Customer Match. Budget shifted to the warmest cold traffic possible." },
+      { owner: "Agency" as const, title: "Lookalike campaigns from paying segment", desc: "Paying $4 subscribers → Meta Custom Audience → 1–3% Lookalike. Google Customer Match. Budget shifted to the warmest cold traffic possible." },
       { owner: "Agency" as const, title: "Full launch campaign — all channels", desc: "Launch email to full list + exclusive offer to paying segment. Ads target Custom Audiences + Lookalike. 100% conversion objective." },
       { owner: "Both" as const, title: "Final report + handover", desc: "MVA report: leads, paying segment, ROAS, funnel CR per stage. All access and documentation transferred. Retainer or self-managed — your call." },
     ],
